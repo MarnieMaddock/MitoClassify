@@ -5,11 +5,10 @@
 #' @import shiny
 #' @importFrom ggplot2 ggplot aes geom_point
 #' @noRd
-app_server <- function(input, output, session, data_mode = c("cloud", "local")) {
-  data_mode <- match.arg(data_mode)
+app_server <- function(input, output, session) {
   # --- make `pkg` robust for both project + installed package modes ----
   pkg <- tryCatch(utils::packageName(), error = function(e) "")
-  if (!length(pkg) || !is.character(pkg) || !nzchar(pkg)) pkg <- "FRDATranscriptomicAtlas"
+  if (!length(pkg) || !is.character(pkg) || !nzchar(pkg)) pkg <- "MitoClassify"
   pkg <- pkg[[1L]]  # ensure length 1
 
   pkg_www <- system.file("www", package = pkg, mustWork = FALSE)
@@ -29,17 +28,17 @@ app_server <- function(input, output, session, data_mode = c("cloud", "local")) 
   }
 
   # --- Call modules (pass the same `pkg`) -------------------------------
-  tpmHeatmapServer("tpm_hm", pkg = pkg, data_mode = data_mode)
-  volcanoServer("volc", level = "genes", pkg = pkg, data_mode = data_mode)
-  GSEAServer("gsea",  pkg = pkg, data_mode = data_mode)
-  gseaCompareServer("gsea_compare",  pkg = pkg, data_mode = data_mode)
-  genePlotsServer("gene_plots", pkg = pkg, data_mode = data_mode)
-  biomarkerServer("biomarkers", data_mode = data_mode)
-  degTablesServer("deg_tables", pkg = pkg, data_mode = data_mode)
-  degVennServer("deg_venn", pkg = pkg, data_mode = data_mode)
-  forestPlotsServer("forest", pkg = pkg, data_mode = data_mode)
-  queryGeneAcrossDatasetsServer("gene_query", data_mode = data_mode)
-  pcaServer("pca", data_mode = data_mode)
+  # tpmHeatmapServer("tpm_hm", pkg = pkg, data_mode = data_mode)
+  # volcanoServer("volc", level = "genes", pkg = pkg, data_mode = data_mode)
+  # GSEAServer("gsea",  pkg = pkg, data_mode = data_mode)
+  # gseaCompareServer("gsea_compare",  pkg = pkg, data_mode = data_mode)
+  # genePlotsServer("gene_plots", pkg = pkg, data_mode = data_mode)
+  # biomarkerServer("biomarkers", data_mode = data_mode)
+  # degTablesServer("deg_tables", pkg = pkg, data_mode = data_mode)
+  # degVennServer("deg_venn", pkg = pkg, data_mode = data_mode)
+  # forestPlotsServer("forest", pkg = pkg, data_mode = data_mode)
+  # queryGeneAcrossDatasetsServer("gene_query", data_mode = data_mode)
+  # pcaServer("pca", data_mode = data_mode)
 
 
   # --- sidebar behavior for SwitchPlots full-width tab ------------------

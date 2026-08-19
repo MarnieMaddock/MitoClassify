@@ -50,7 +50,7 @@ app_ui <- function() {
 
     # --- Main Layout -----------------------------------------------------
     # Application title
-    div(tags$h1("FRDA Transcriptomic Atlas", style = "margin-left: 65px;")),
+    div(tags$h1("MitoClassify", style = "margin-left: 65px;")),
     shinyjs::useShinyjs(), # Use shinyjs to hide and show elements
 
     #sidebar options
@@ -59,12 +59,16 @@ app_ui <- function() {
         style = "height: 85vh; overflow-y: auto;", # Set the sidebar height and add a scroll bar
         id = "sidebar",
 
-        conditionalPanel(condition = "input.tabselected == 1",
-          PCASidebarUI("pca")
+        conditionalPanel(condition = "input.tabselected == 2",
+          #insertDataSidebarUI("insert_data")
         ),
         conditionalPanel(
-          condition = "input.tabselected == 9",
-          biomarkerUI("biomarkers")
+          condition = "input.tabselected == 3",
+          #classifySidebarUI("classify")
+        ),
+        conditionalPanel(
+          condition = "input.tabselected == 4",
+          #graphSidebarUI("graphs")
         )
       ), #sidebarPanel closing bracket
 
@@ -79,21 +83,18 @@ app_ui <- function() {
                      id = "home_tab",
                      type = "tabs",
                      tabPanel("About",
-                              value = 0.1,
-                              aboutUI("about"),
-                     ),
-                     tabPanel("Datasets",
-                              value = 0.2,
-                              datasetsUI("datasets"),
-                     ),
-                     tabPanel("Sequencing Metrics",
-                              value = 0.3,
-                              isoformConfidenceUI("isoform_confidence")
+                              value = 1,
+                              #aboutMainUI("about"),
                      )
                    )
           ),
-          tabPanel("PCA", value = 1,
-                   PCAMainUI("pca")
+          tabPanel("Datasets",
+                   value = 2,
+                   #classifyMainUI("classify"),
+          ),
+          tabPanel("Graphs & Statistics",
+                   value = 4,
+                   #graphMainUI("isoform_confidence")
           )
 
         )

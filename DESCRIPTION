@@ -1,48 +1,18 @@
-Package: FRDATranscriptomicAtlas
-Title: FRDA Transcriptomic Atlas
-Version: 1.1.0
+Package: MitoClassify
+Title: MitoClassify
+Version: 1.0.0
 Authors@R: c(person("Marnie", "Maddock", role = c("aut","cre"), email = "mlm715@uowmail.edu.au"))
-Description: Explore FRDA RNA sequencing data through an interactive Shiny interface.
+Description: MitoClassify
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-Depends: R (>= 4.3)
+Depends: R (>= 4.6)
 Imports:
     arrow,
     shiny,
     fontawesome,
     dplyr,
-    magrittr,
-    purrr,
-    ggplot2,
-    bslib,
-    plotly,
-    stringr,
-    rlang,
-    metafor,
-    shinyjs,
-    shinycssloaders,
-    svglite,
-    tibble,
-    readr,
-    ggVennDiagram,
-    circlize,
-    tidyr,
-    grid,
-    DT,
-    memoise, 
-    ragg,
-    data.table,
-    htmltools,
-    patchwork,
-    glue,
-    ComplexHeatmap,
-    SummarizedExperiment,
-    magick,
-    DESeq2
-Suggests:
-    BiocManager
-RoxygenNote: 7.3.3
-URL: https://github.com/MarnieMaddock/FRDATranscriptomicAtlas
-BugReports: https://github.com/MarnieMaddock/FRDATranscriptomicAtlas/issues
+URL: https://github.com/MarnieMaddock/MitoClassify
+BugReports: https://github.com/MarnieMaddock/MitoClassify/issues
 Config/Needs/website: true
+Config/roxygen2/version: 8.0.0
