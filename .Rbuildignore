@@ -1,0 +1,14 @@
+^renv$
+^renv\.lock$
+^FRDATranscriptomicAtlas\.Rproj$
+^\.Rproj\.user$
+^LICENSE\.md$
+^rsconnect$
+^app\.R$
+^manifest\.json$
+^rds_converter\.R$
+^docs$
+^handbook$
+^\.quarto$
+^images$
+^zenodo_upload$
