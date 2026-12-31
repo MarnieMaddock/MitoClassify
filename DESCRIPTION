@@ -8,10 +8,16 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends: R (>= 4.6)
 Imports:
-    arrow,
-    shiny,
-    fontawesome,
+    bslib,
+    caret,
+    data.table,
     dplyr,
+    DT,
+    e1071,
+    fontawesome,
+    shiny,
+    shinyjs,
+    stringr
 URL: https://github.com/MarnieMaddock/MitoClassify
 BugReports: https://github.com/MarnieMaddock/MitoClassify/issues
 Config/Needs/website: true

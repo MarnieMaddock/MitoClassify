@@ -37,7 +37,7 @@ get_css_path <- function() {
 
 app_ui <- function() {
   fluidPage(
-    theme = bslib::bs_theme(version = 4, bootswatch = "pulse"),
+    theme = bslib::bs_theme(version = 5, bootswatch = "pulse"),
 
     tags$head(
       includeCSS(get_css_path())
@@ -50,7 +50,18 @@ app_ui <- function() {
 
     # --- Main Layout -----------------------------------------------------
     # Application title
-    div(tags$h1("MitoClassify", style = "margin-left: 65px;")),
+    div(
+      id = "app_title",
+      tags$div(
+        class = "title_text",
+        tags$h1("MitoClassify"),
+        tags$div(
+          class = "app_subtitle",
+          "Automated Mitochondrial Morphology Classification"
+        )
+      )
+    ),
+    
     shinyjs::useShinyjs(), # Use shinyjs to hide and show elements
 
     #sidebar options
@@ -60,43 +71,48 @@ app_ui <- function() {
         id = "sidebar",
 
         conditionalPanel(condition = "input.tabselected == 2",
-          #insertDataSidebarUI("insert_data")
+          insertDataSidebarUI("insert_data")
         ),
         conditionalPanel(
           condition = "input.tabselected == 3",
-          #classifySidebarUI("classify")
+          classifySidebarUI("classify")
         ),
         conditionalPanel(
           condition = "input.tabselected == 4",
-          #graphSidebarUI("graphs")
+          graphSidebarUI("graphs")
         )
       ), #sidebarPanel closing bracket
 
-      mainPanel(id = "main_wrap",
+      mainPanel(
+        id = "main_wrap",
+        
+        div(
+          id = "main_tabs",
+          
         tabsetPanel(
           type = "tabs",
           id = "tabselected",
           selected = 0, # Default tab selected is 1
-          tabPanel("Home", icon = icon("home", lib = "font-awesome"), #display home icon in the tab
+          tabPanel("About", icon = icon("home", lib = "font-awesome"), #display home icon in the tab
                    value = 0,
                    tabsetPanel(
                      id = "home_tab",
-                     type = "tabs",
-                     tabPanel("About",
-                              value = 1,
-                              #aboutMainUI("about"),
-                     )
+                     type = "tabs"
                    )
           ),
-          tabPanel("Datasets",
+          tabPanel("Insert Data",
                    value = 2,
-                   #classifyMainUI("classify"),
+                   insertDataMainUI("insert_data")
           ),
-          tabPanel("Graphs & Statistics",
+          tabPanel("Classify Data",
+                   value = 3,
+                   classifyMainUI("classify"),
+          ),
+          tabPanel("Graphs",
                    value = 4,
-                   #graphMainUI("isoform_confidence")
+                   graphMainUI("graphs")
           )
-
+          )
         )
       ) #main panel close bracket
     ) #sidebarLayout close bracket

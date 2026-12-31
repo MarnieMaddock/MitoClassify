@@ -28,18 +28,26 @@ app_server <- function(input, output, session) {
   }
 
   # --- Call modules (pass the same `pkg`) -------------------------------
-  # tpmHeatmapServer("tpm_hm", pkg = pkg, data_mode = data_mode)
-  # volcanoServer("volc", level = "genes", pkg = pkg, data_mode = data_mode)
-  # GSEAServer("gsea",  pkg = pkg, data_mode = data_mode)
-  # gseaCompareServer("gsea_compare",  pkg = pkg, data_mode = data_mode)
-  # genePlotsServer("gene_plots", pkg = pkg, data_mode = data_mode)
-  # biomarkerServer("biomarkers", data_mode = data_mode)
-  # degTablesServer("deg_tables", pkg = pkg, data_mode = data_mode)
-  # degVennServer("deg_venn", pkg = pkg, data_mode = data_mode)
-  # forestPlotsServer("forest", pkg = pkg, data_mode = data_mode)
-  # queryGeneAcrossDatasetsServer("gene_query", data_mode = data_mode)
-  # pcaServer("pca", data_mode = data_mode)
-
+  insert_data <- insertDataServer("insert_data")
+  
+  classified_data <- classifyServer(
+    "classify",
+    data = insert_data$data
+  )
+  
+  shiny::observeEvent(insert_data$go_classify(), {
+    
+    shiny::updateTabsetPanel(
+      session = session,
+      inputId = "tabselected",
+      selected = 3
+    )
+  })
+  
+  graphServer(
+    "graphs",
+    data = classified_data
+  )
 
   # --- sidebar behavior for SwitchPlots full-width tab ------------------
   observe({

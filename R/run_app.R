@@ -9,5 +9,9 @@ run_app <- function(...) {
     server = app_server
   )
   
+  # Allow uploads up to 3 GB
+  options(shiny.maxRequestSize = 3 * 1024^3)
+  
   shiny::runApp(app, ...)
 }
+

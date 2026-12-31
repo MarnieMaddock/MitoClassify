@@ -1,15 +1,56 @@
-#logo img {
-  width: 70px;
-  height: 70px;
-  object-fit: cover;
-  position: absolute;
-  top: 1px;
-  left: 5px;
-
-  /* Clip-path for a hexagon shape */
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+/* Main navigation */
+#main_tabs > .nav-tabs {
+  margin-top: 5px;
 }
 
+#main_tabs .nav-tabs:first-of-type {
+  margin-top: 5px;
+}
+
+/* Application title area */
+#app_title {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  margin-left: 95px;
+}
+
+/* Main application name */
+#app_title h1 {
+  margin: 0;
+  color: #26788E;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+/* Application description */
+#app_title .app_subtitle {
+  margin-top: 4px;
+  color: black;
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* MitoClassify logo */
+#logo img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  position: absolute;
+  top: 3px;
+  left: 22px;
+
+  clip-path: polygon(
+    50% 0%,
+    100% 25%,
+    100% 75%,
+    50% 100%,
+    0% 75%,
+    0% 25%
+  );
+}
 
 #logo2 img {
   width: 220px;
@@ -285,26 +326,26 @@ input[type="text"]:active {
 .irs-single,
 .irs-from,
 .irs-to {
-  background-color: #2a776d !important;   /* dark green you already use */
-  border-color: #2a776d !important;
+  background-color: #268e8a !important;   /* dark green you already use */
+  border-color: #268e8a !important;
 }
 
 /* Active selection line (for modern themes) */
 .irs--shiny .irs-bar,
 .irs--flat .irs-bar {
-  background-color: #2a776d !important;
+  background-color: #268e8a !important;
 }
 
 /* Handle (the draggable circle) */
 .irs-handle > i:first-child {
-  background-color: #2a776d !important;
+  background-color: #268e8a !important;
 }
 
 /* Text bubble above the handle */
 .irs-single,
 .irs-from,
 .irs-to {
-  background: #2a776d !important;
+  background: #268e8a !important;
 }
 
 /* Optional: make the track line lighter grey for contrast */
@@ -318,8 +359,87 @@ input[type="text"]:active {
 textarea:focus,
 input[type="text"]:focus,
 input[type="search"]:focus {
-  border-color: #2a776d !important;   /* your green */
+  border-color: #268e8a !important;   /* your green */
   box-shadow: 0 0 0 0.2rem rgba(42, 119, 109, 0.25) !important;
   outline: none !important;
 }
 
+
+/* Wider help popover for classifier applicability */
+.applicability-popover {
+  --bs-popover-max-width: 700px;
+  max-width: 700px !important;
+}
+
+.applicability-popover .popover-body {
+  width: 700px;
+  max-width: 700px;
+  line-height: 1.5;
+}
+
+
+/* Checkbox when selected */
+.form-check-input:checked {
+  background-color: #26788E !important;
+  border-color: #26788E !important;
+}
+
+/* Radio button when selected */
+.form-check-input[type="radio"]:checked {
+  background-color: #26788E !important;
+  border-color: #26788E !important;
+}
+
+/* Focus ring */
+.form-check-input:focus {
+  border-color: #26788E !important;
+  box-shadow: 0 0 0 0.2rem rgba(38, 120, 142, 0.25) !important;
+}
+
+/* Hover */
+.form-check-input:hover {
+  border-color: #26788E !important;
+}
+
+
+/* =========================================================
+   Classification summary
+   ========================================================= */
+
+.classification-stat {
+  text-align: center;
+  padding: 14px 8px;
+  border: 1px solid #d9d9d9;
+  border-radius: 5px;
+  background-color: #ffffff;
+}
+
+.classification-stat-number {
+  color: #26788E;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.classification-stat-label {
+  margin-top: 5px;
+  font-size: 0.95rem;
+  color: #333333;
+}
+
+.morphology-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.morphology-summary-item {
+  padding: 7px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background-color: #ffffff;
+}
+
+.morphology-summary-item strong {
+  margin-right: 8px;
+}
